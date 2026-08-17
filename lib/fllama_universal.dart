@@ -101,6 +101,22 @@ class FllamaTokenizeRequest {
   FllamaTokenizeRequest({required this.input, required this.modelPath});
 }
 
+/// Request for [fllamaEmbed] — embeds [input] with the embedding model at
+/// [modelPath] (an embedding GGUF, e.g. bge-m3), returning a pooled,
+/// L2-normalized sentence vector. [numGpuLayers] 0 = CPU (recommended on-device
+/// so the embedder doesn't compete with the generation model for GPU memory).
+class FllamaEmbeddingsRequest {
+  final String input;
+  final String modelPath;
+  final int numGpuLayers;
+
+  FllamaEmbeddingsRequest({
+    required this.input,
+    required this.modelPath,
+    this.numGpuLayers = 0,
+  });
+}
+
 class FllamaGpuMemoryInfo {
   final int deviceIndex;
   final int totalBytes;

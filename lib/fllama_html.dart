@@ -1,8 +1,12 @@
 import 'dart:async';
 import 'dart:js_interop';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:fllama/fllama.dart';
+
+/// Stub: on-device embeddings aren't wired for web.
+Future<Float32List?> fllamaEmbed(FllamaEmbeddingsRequest request) async => null;
 
 @JS('fllamaInferenceJs')
 external JSPromise<JSNumber> fllamaInferenceJs(

@@ -153,6 +153,24 @@ class FllamaBindings {
       );
   late final _fllama_tokenize = _fllama_tokenizePtr
       .asFunction<int Function(fllama_tokenize_request)>();
+
+  int fllama_embed(
+    fllama_embeddings_request request,
+    ffi.Pointer<ffi.Float> out,
+    int out_capacity,
+  ) {
+    return _fllama_embed(request, out, out_capacity);
+  }
+
+  late final _fllama_embedPtr = _lookup<
+      ffi.NativeFunction<
+          ffi.Int Function(
+            fllama_embeddings_request,
+            ffi.Pointer<ffi.Float>,
+            ffi.Int,
+          )>>('fllama_embed');
+  late final _fllama_embed = _fllama_embedPtr.asFunction<
+      int Function(fllama_embeddings_request, ffi.Pointer<ffi.Float>, int)>();
 }
 
 final class fllama_gpu_memory_info extends ffi.Struct {
@@ -276,4 +294,16 @@ final class fllama_tokenize_request extends ffi.Struct {
 
   /// Required: .ggml model file path
   external ffi.Pointer<ffi.Char> model_path;
+}
+
+final class fllama_embeddings_request extends ffi.Struct {
+  /// Required: text to embed
+  external ffi.Pointer<ffi.Char> input;
+
+  /// Required: embedding .gguf path (e.g. bge-m3)
+  external ffi.Pointer<ffi.Char> model_path;
+
+  /// 0 = CPU
+  @ffi.Int()
+  external int n_gpu_layers;
 }

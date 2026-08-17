@@ -116,11 +116,12 @@ add_library(fllama SHARED
   "fllama_inference_queue.cpp"
   "fllama_mtmd.cpp"
   "fllama_tokenize.cpp"
+  "fllama_embeddings.cpp"
   "fllama.cpp"
 )
 
 set_target_properties(fllama PROPERTIES
-  PUBLIC_HEADER "fllama.h;fllama_eos.h;fllama_tokenize.h"
+  PUBLIC_HEADER "fllama.h;fllama_eos.h;fllama_tokenize.h;fllama_embeddings.h"
   OUTPUT_NAME "fllama"
 )
 

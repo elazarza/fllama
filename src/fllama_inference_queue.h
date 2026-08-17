@@ -52,7 +52,10 @@ struct ServerResources {
 // ---------------------------------------------------------------------------
 class ServerManager {
 public:
-  static constexpr int DEFAULT_N_PARALLEL = 4;
+  // PATCH(memoria): on-device is strictly sequential, so 1 slot gets the full
+  // n_ctx (not n_ctx/4) and KV memory drops ~4×. Was 4. Folded into this fork
+  // so it survives pub-get (replaces scripts/patch_fllama.sh).
+  static constexpr int DEFAULT_N_PARALLEL = 1;
   static int MODEL_INACTIVITY_TIMEOUT_SEC;
   static int CLEANUP_INTERVAL_SEC;
 

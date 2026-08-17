@@ -1,4 +1,5 @@
 import 'dart:ffi';
+import 'dart:typed_data';
 
 import 'package:ffi/ffi.dart';
 import 'package:fllama/fllama.dart';
@@ -101,3 +102,6 @@ void fllamaCancelInference(int requestId) {
 Future<int> fllamaTokenize(FllamaTokenizeRequest request) async {
   throw UnimplementedError();
 }
+
+/// Stub: on-device embeddings aren't available on this platform.
+Future<Float32List?> fllamaEmbed(FllamaEmbeddingsRequest request) async => null;
